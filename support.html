@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support | Ironclad Arena</title><meta name="description" content="Get help with Ironclad Arena. Contact form, chat rules and FAQ.">
+<meta name="theme-color" content="#0b1020"><meta name="color-scheme" content="dark">
+<meta property="og:title" content="Support | Ironclad Arena"><meta property="og:description" content="Get help with Ironclad Arena. Contact form, chat rules and FAQ."><meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap"><a class="brand" href="./">Ironclad Arena</a><nav aria-label="Main"><ul><li><a href="./">Home</a></li><li><a href="support.html" aria-current="page">Support</a></li><li><a href="press/">Press</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></nav></div></header>
+<main id="main"><div class="wrap"><div class="prose"><h1 class="gold">Support</h1>
+<p>Need help, found a bug, or have a question? In the game tap <strong>Profile, Settings, Report a problem</strong> (you can attach a screenshot), or use the contact form below. A real person reads every message, usually within a few days. Ironclad Arena is for ages 13 and up.</p>
+<h2 id="contact">Contact us</h2>
+<p>Write to us here. Do not include passwords. Your name and contact detail are optional; add a way to reach you only if you want a reply. Anything you write is stored on our server and used to help you, as described in the <a href="privacy.html">Privacy Policy</a>.</p>
+<form id="contact-form" class="contact" novalidate>
+<div><label for="cf-message">Message (required)</label><textarea id="cf-message" name="message" required minlength="3" maxlength="1000"></textarea><span class="count" id="cf-count">0 / 1000</span></div>
+<div><label for="cf-name">Name (optional)</label><input type="text" id="cf-name" name="name" maxlength="60" autocomplete="name"></div>
+<div><label for="cf-contact">How to reach you (optional)</label><input type="text" id="cf-contact" name="contact" maxlength="120" autocomplete="off"></div>
+<div class="hp" aria-hidden="true"><label for="cf-website">Leave this field empty</label><input type="text" id="cf-website" name="website" tabindex="-1" autocomplete="off" value=""></div>
+<button type="submit" id="cf-send">Send message</button>
+<p id="cf-status" role="status" aria-live="polite"></p>
+</form>
+<h2 id="chat-rules">Chat rules</h2><ul><li>Be kind. No harassment, hate speech, threats or bullying.</li><li>No links, ads, phone numbers or email addresses.</li><li>No swearing, sexual talk or slurs. Messages are limited to 120 letters and filtered automatically.</li><li>No cheating talk, scams or trading items for real money.</li><li>No private messages exist in the game; chat is public to all players. Never share personal information.</li><li>You must be 13 or older, and must read and accept these rules before you can post.</li><li>Tap any message to <strong>Report</strong>, <strong>Mute</strong> or <strong>Block</strong> that player. Reports go to our moderators.</li><li>Moderators can delete messages and mute (temporarily) or ban people from chat. Breaking the rules can lead to a mute, a longer ban, or removal from the game. Bans can be reviewed through the contact form above.</li></ul>
+<h2>Frequently asked questions</h2><details><summary>When is Ironclad Arena coming out?</summary><div><p>It is in development and coming to iPhone and iPad on the App Store. This page will link to the App Store when it is live.</p></div></details><details><summary>Who can play?</summary><div><p>Ironclad Arena is for ages 13 and up. Players under 13 cannot use online features such as chat and accounts.</p></div></details><details><summary>Is it free? Will there be ads?</summary><div><p>There are no ads. Nothing you can buy gives you an advantage in battle. Purchases are optional and limited to cosmetics and supporter extras, and go through Apple In-App Purchase.</p></div></details><details><summary>Can I pay to win?</summary><div><p>No. Never. Troops, spells and chests are earned by playing, and matches are decided by skill.</p></div></details><details><summary>How do I get a refund?</summary><div><p>Apple handles all payments and refunds. Go to reportaproblem.apple.com, sign in, and choose the purchase. We cannot issue refunds ourselves.</p></div></details><details><summary>Which devices are supported?</summary><div><p>iPhone and iPad. We will list the minimum iOS version on the App Store page at launch.</p></div></details><details><summary>How do I report a bug or a problem?</summary><div><p>Use Report a problem in the game (Profile, Settings) or the contact form above. Tell us your device model, iOS version, and what happened. Screenshots help.</p></div></details><details><summary>How do I report a cheater or abusive player?</summary><div><p>Tap the player's message in chat and choose Report, Mute or Block. Moderators review reports. There are no private messages in the game. For anything else, use Report a problem or the contact form.</p></div></details><details><summary>How do I delete my data?</summary><div><p>In the game open Profile, Settings, Delete Account. This permanently deletes your account and linked data. Deleting the app alone does not delete your server account. To ask for a copy of your data or removal of a support ticket, use the contact form and include your player ID. We reply within 30 days. See the <a href="privacy.html">Privacy Policy</a>.</p></div></details><details><summary>Do you collect my personal data?</summary><div><p>This website sets no cookies or trackers; its only form is the contact form above. The game collects what it needs for accounts, saves, chat and moderation, and nothing for ads or tracking. See the <a href="privacy.html">Privacy Policy</a> for the full list.</p></div></details><details><summary>I have an idea or feedback.</summary><div><p>We read every message. Send ideas through the contact form or Report a problem in the game.</p></div></details>
+<div class="note">When you write, please include your device model, iOS version and a short description. Never send passwords. We will never ask for one.</div></div><script>
+(function(){
+var f=document.getElementById('contact-form');if(!f)return;
+var st=document.getElementById('cf-status'),btn=document.getElementById('cf-send'),msg=document.getElementById('cf-message'),cnt=document.getElementById('cf-count');
+msg.addEventListener('input',function(){cnt.textContent=msg.value.length+' / 1000'});
+f.addEventListener('submit',function(e){
+e.preventDefault();st.className='';
+var m=msg.value.trim();
+if(m.length<3){st.className='err';st.textContent='Please write at least 3 characters.';return}
+if(m.length>1000){st.className='err';st.textContent='Please keep your message to 1000 characters or fewer.';return}
+btn.disabled=true;st.textContent='Sending...';
+var body={message:m,name:f.elements.name.value.trim(),contact:f.elements.contact.value.trim(),website:f.elements.website.value};
+fetch('https://ironclad-arena.garretthughes66.workers.dev/v1/contact',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})
+.then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {ok:r.ok,status:r.status,j:j}})})
+.then(function(x){
+if(x.ok){st.className='ok';st.textContent='Thank you, your message was sent'+(x.j&&x.j.ref?' (reference '+x.j.ref+')':'')+'.';f.reset();cnt.textContent='0 / 1000'}
+else{st.className='err';st.textContent=(x.j&&x.j.error&&x.j.error.message)||(x.status===429?'Too many messages. Please try again later.':'Something went wrong. Please try again later.')}
+btn.disabled=false})
+.catch(function(){st.className='err';st.textContent='Could not reach the server. Please check your connection and try again.';btn.disabled=false});
+});
+})();
+</script></div></main>
+<footer class="site"><div class="wrap"><ul><li><a href="./">Home</a></li><li><a href="support.html" aria-current="page">Support</a></li><li><a href="press/">Press</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul><p>Ironclad Arena. Never pay to win. No ads. Made for players. For ages 13 and up.<br>Contact: use the <a href="support.html#contact">form on the Support page</a> or Report a problem in the game (Profile, Settings).</p><p>This site uses no cookies, no trackers and no analytics.</p><p>Not affiliated with Apple Inc. App Store is a service mark of Apple Inc.</p></div></footer>
+</body></html>
