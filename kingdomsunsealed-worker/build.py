@@ -1,8 +1,8 @@
 # Puts the pages of ../kingdomsunsealed into site_files.js, so the worker carries them itself. Run before wrangler deploy.
 import base64, json, os
 ROOT = os.path.join(os.path.dirname(__file__), '..', 'kingdomsunsealed')
-TYPES = {'.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png'}
-PICTURES = ('.jpg', '.png') # kept as base64 with a third mark
+TYPES = {'.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8'}
+PICTURES = ('.jpg', '.png', '.woff2') # kept as base64 with a third mark
 files = {}
 for base, _, names in os.walk(ROOT):
     for n in names:
