@@ -5,7 +5,7 @@
 
 <meta property="og:title" content="Kingdoms Unsealed: Medieval Arena Auto-Battler"><meta property="og:description" content="Kingdoms Unsealed is a medieval-fantasy arena auto-battler coming to iPhone and iPad. Never pay to win. No ads. Made for players."><meta property="og:type" content="website">
 
-<link rel="icon" href="assets/emblem.svg"><link rel="stylesheet" href="assets/style.css"><style>.ways{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:22px}.ways .card{text-align:center}.ways h3{margin:.2em 0}.soon-tag{display:inline-block;border:1px solid var(--n3);border-radius:999px;padding:8px 18px;color:var(--st2);font-weight:700}.ways .btn{margin:0}</style></head><body>
+<link rel="icon" href="assets/emblem.svg"><link rel="stylesheet" href="assets/style.css"><style>.ways{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:22px}.ways .card{text-align:center}.ways h3{margin:.2em 0}.soon-tag{display:inline-block;border:1px solid var(--n3);border-radius:999px;padding:8px 18px;color:var(--st2);font-weight:700}.ways .btn{margin:0}.beta{max-width:420px;margin:18px auto 0;display:grid;gap:12px}.beta input[type=email]{font:inherit;padding:12px 14px;border-radius:12px;border:2px solid var(--n3);background:var(--n0);color:var(--st)}.beta .tick{display:flex;gap:10px;align-items:flex-start;text-align:left}.beta .tick input{margin-top:6px}.beta .btn{justify-content:center;cursor:pointer}.beta .hp{position:absolute;left:-9999px}</style></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap"><a class="brand" href="./"><img src="assets/emblem.svg" alt="" width="38" height="38">Kingdoms Unsealed</a><nav aria-label="Main"><ul><li><a href="./" aria-current="page">Home</a></li><li><a href="#play">Play</a></li><li><a href="support.html">Support</a></li><li><a href="press/">Press</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></nav></div></header>
 <main id="main"><section class="hero"><div class="embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="wrap">
@@ -13,11 +13,17 @@
 <h1 class="gold" style="margin-bottom:.1em">Kingdoms Unsealed</h1>
 <p class="tag">Never pay to win. No ads. Made for players.</p>
 <p class="lead">A medieval-fantasy arena auto-battler. Pick your troops, set your strategy, and watch them fight it out in the arena.</p>
-<p><a class="btn" href="#play">See the ways to play</a></p></div></section>
+<p><a class="btn" href="#beta">Beta testers wanted: sign up</a></p></div></section>
+<section id="beta"><div class="wrap"><h2 class="center gold">Beta testers wanted</h2>
+<p class="center">We are looking for beta testers for the new Kingdoms Unsealed on iPhone and iPad, through Apple TestFlight. Leave your email and we will send you an invite.</p>
+<form id="beta-form" class="beta" novalidate><label for="beta-email">Email</label><input id="beta-email" name="email" type="email" required maxlength="254" autocomplete="email">
+<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+<label class="tick"><input type="checkbox" name="over13"> <span>I am 13 or older and have read the <a href="privacy.html#beta">Privacy Policy</a>.</span></label>
+<button class="btn" type="submit">Sign up for the beta</button><p id="beta-status" role="status" aria-live="polite"></p></form></div></section>
 <section class="alt" id="play"><div class="wrap"><h2 class="center gold">One game, many ways to play</h2>
 <p class="center">Your player comes with you. As new ways to play open, you keep the same account and progress. No starting over.</p>
 <div class="ways">
-<article class="card"><h3>iPhone and iPad</h3><p>Free to play.</p><p><a class="btn" href="https://apps.apple.com/app/id6849444303">Get it on the App Store</a></p></article>
+<article class="card"><h3>iPhone and iPad</h3><p>Beta testers wanted.</p><p><a class="btn" href="#beta">Become a tester</a></p></article>
 <article class="card"><h3>Web browser</h3><p>Play right here on this site.</p><p><span class="soon-tag">Coming soon</span></p></article>
 <article class="card"><h3>Steam</h3><p>Play on your computer.</p><p><span class="soon-tag">Coming soon</span></p></article>
 </div></div></section>
@@ -28,4 +34,4 @@
 <p>Too many mobile games sell power and bury you in ads. Kingdoms Unsealed does the opposite. Every troop, spell and chest can be earned by playing. There are no ads, ever.</p>
 <p>It is built by an independent developer who wants a game that respects your time, your wallet and your skill.</p></div></section></main>
 <footer class="site"><div class="wrap"><ul><li><a href="./" aria-current="page">Home</a></li><li><a href="support.html">Support</a></li><li><a href="press/">Press</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul><p>Kingdoms Unsealed. Never pay to win. No ads. Made for players.<br>Contact: use the <a href="support.html#contact">form on the Support page</a>. For ages 13 and up.</p><p>This site uses no cookies, no trackers and no analytics.</p><p>Not affiliated with Apple Inc. App Store is a service mark of Apple Inc.</p></div></footer>
-</body></html>
+<script src="assets/beta.js"></script></body></html>
