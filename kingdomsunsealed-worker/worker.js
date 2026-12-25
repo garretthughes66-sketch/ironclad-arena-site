@@ -8,10 +8,29 @@ const DAILY_SIGNUPS = 500; // more new addresses than this in 24 hours is a floo
 
 export default {
   async fetch(request, env) {
-    try { return guard(await route(request, env)); }
+    try {
+      const url = new URL(request.url);
+      // The game itself: the built folder, served at /play/ (every address inside it is relative). Only when the build is there.
+      if (env.PLAY && url.hostname !== 'www.' + HOME && !(url.hostname === HOME && url.protocol === 'http:') && (url.pathname === '/play' || url.pathname.startsWith('/play/'))) return await play(request, env, url);
+      return guard(await route(request, env));
+    }
     catch (_) { return guard(fail(500, 'Something went wrong. Please try again later.')); }
   },
 };
+
+async function play(request, env, url) {
+  if (request.method !== 'GET' && request.method !== 'HEAD') return guard(fail(405, 'Not allowed.'));
+  if (url.pathname === '/play') return new Response(null, { status: 301, headers: { location: '/play/' + url.search } });
+  url.pathname = url.pathname.slice(5);
+  if (url.pathname.endsWith('/')) url.pathname += 'index.html';
+  const got = await env.PLAY.fetch(new Request(url, request)), r = new Response(got.body, got);
+  const api = env.GAME_API || 'https://warchief-arena.garretthughes66.workers.dev';
+  r.headers.set('content-security-policy', `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' data: blob: ${api} ${api.replace(/^https:/, 'wss:')}; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'`);
+  r.headers.set('strict-transport-security', 'max-age=31536000; includeSubDomains');
+  r.headers.set('x-content-type-options', 'nosniff');
+  r.headers.set('referrer-policy', 'strict-origin-when-cross-origin');
+  return r;
+}
 
 async function route(request, env) {
   const url = new URL(request.url);
