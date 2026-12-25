@@ -1,0 +1,2 @@
+CREATE TABLE IF NOT EXISTS beta_signups (email TEXT PRIMARY KEY, at TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS beta_at ON beta_signups (at);
