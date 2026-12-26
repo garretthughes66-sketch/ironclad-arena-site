@@ -25,7 +25,9 @@ async function play(request, env, url) {
   if (url.pathname.endsWith('/')) url.pathname += 'index.html';
   const got = await env.PLAY.fetch(new Request(url, request)), r = new Response(got.body, got);
   const api = env.GAME_API || 'https://warchief-arena.garretthughes66.workers.dev';
-  r.headers.set('content-security-policy', `default-src 'self'; script-src 'self' 'unsafe-inline' https://appleid.cdn-apple.com; frame-src 'self' https://appleid.apple.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' data: blob: https://appleid.apple.com ${api} ${api.replace(/^https:/, 'wss:')}; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'`);
+  // Stripe's payment form and PayPal's button in the website store (the game's web_shop_ui.js). The same list is in the website copy's own page (tools/make_build21.js).
+  const stripe = 'https://js.stripe.com https://*.js.stripe.com https://checkout.stripe.com', paypal = 'https://*.paypal.com https://*.paypalobjects.com';
+  r.headers.set('content-security-policy', `default-src 'self'; script-src 'self' 'unsafe-inline' https://appleid.cdn-apple.com ${stripe} ${paypal}; frame-src 'self' https://appleid.apple.com ${stripe} https://hooks.stripe.com ${paypal}; style-src 'self' 'unsafe-inline' ${paypal}; img-src 'self' data: blob: https://*.stripe.com ${paypal}; media-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' data: blob: https://appleid.apple.com https://api.stripe.com https://checkout.stripe.com ${paypal} ${api} ${api.replace(/^https:/, 'wss:')}; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'`);
   r.headers.set('strict-transport-security', 'max-age=31536000; includeSubDomains');
   r.headers.set('x-content-type-options', 'nosniff');
   r.headers.set('referrer-policy', 'strict-origin-when-cross-origin');
