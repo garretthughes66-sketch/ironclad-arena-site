@@ -67,6 +67,8 @@ function guard(response) {
   const set = (name, value) => r.headers.set(name, value);
   set('content-security-policy', `default-src 'self'; script-src 'self' 'nonce-${nonce}'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests`);
   set('strict-transport-security', 'max-age=31536000; includeSubDomains');
+  // no-transform: Cloudflare adds no analytics script to our pages
+  if ((r.headers.get('content-type') || '').startsWith('text/html')) set('cache-control', (r.headers.get('cache-control') || 'public, max-age=300').replace(/, no-transform/g, '') + ', no-transform');
   set('x-content-type-options', 'nosniff');
   set('x-frame-options', 'DENY');
   set('referrer-policy', 'strict-origin-when-cross-origin');
