@@ -25,7 +25,7 @@ async function play(request, env, url) {
   if (url.pathname.endsWith('/')) url.pathname += 'index.html';
   const got = await env.PLAY.fetch(new Request(url, request)), r = new Response(got.body, got);
   const api = env.GAME_API || 'https://warchief-arena.garretthughes66.workers.dev';
-  r.headers.set('content-security-policy', `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' data: blob: ${api} ${api.replace(/^https:/, 'wss:')}; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'`);
+  r.headers.set('content-security-policy', `default-src 'self'; script-src 'self' 'unsafe-inline' https://appleid.cdn-apple.com; frame-src 'self' https://appleid.apple.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' data: blob: https://appleid.apple.com ${api} ${api.replace(/^https:/, 'wss:')}; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'`);
   r.headers.set('strict-transport-security', 'max-age=31536000; includeSubDomains');
   r.headers.set('x-content-type-options', 'nosniff');
   r.headers.set('referrer-policy', 'strict-origin-when-cross-origin');
