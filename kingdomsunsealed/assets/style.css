@@ -118,3 +118,4 @@ footer.site p{margin:0;max-width:60ch}
 @media(min-width:700px){body{font-size:1.125rem}}
 
 All three still carry the Part 7 caveats. I have not seen them in a real browser, and the Part 7 package includes layout.spec.js for that. The .gold titles, the 860 px two-column hero and the sticky header are untested. play.html must stay a separate page and must not be renamed play/index.html, because worker.js sends /play/… to the game build.
+.shots{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}.shots img{width:min(100%,260px);height:auto;border:2px solid #2c3566;border-radius:18px}
