@@ -129,4 +129,5 @@ All three still carry the Part 7 caveats. I have not seen them in a real browser
 .acct button{min-height:44px;font:inherit;font-weight:700;cursor:pointer;border-radius:8px;border:1px solid #d9a93f;background:#d9a93f;color:#14100a;padding:.5rem 1rem}
 .acct button.link,.acct-tabs button[aria-pressed=false]{background:transparent;color:#f2d58a}
 .acct-tabs{display:flex;gap:.5rem}.acct-tabs button{flex:1}
-#account{scroll-margin-top:5rem}
+dialog#account{width:min(30rem,94vw);max-height:92vh;overflow:auto;padding:1rem;border:1px solid #d9a93f;border-radius:14px;background:#0b1020;color:inherit}dialog#account::backdrop{background:rgba(3,5,12,.75)}
+.acct-x{float:right;min-width:44px;min-height:44px;font-size:1.5rem;background:transparent;border:0;color:#f2d58a;cursor:pointer}

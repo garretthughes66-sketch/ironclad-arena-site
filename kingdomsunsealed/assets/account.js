@@ -52,7 +52,12 @@
     });
   });
   document.querySelectorAll('#account [data-tab]').forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.tab); }); });
-  document.querySelectorAll('[data-acct]').forEach(function (a) { a.addEventListener('click', function () { if (!token) show(a.dataset.acct); }); });
+  var box = document.getElementById('account');
+  function open() { if (!box.open) box.showModal(); }
+  document.querySelectorAll('[data-acct]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); open(); if (!token) show(a.dataset.acct); }); });
+  box.querySelector('.acct-x').addEventListener('click', function () { box.close(); });
+  box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+  if (location.hash === '#account' || /[?&]acct=/.test(location.search)) open();
   document.querySelector('#account [data-send=resend]').addEventListener('click', function () { send('resend').then(function (r) { say(r.ok ? 'Code sent.' : r.error.message); }); });
   document.querySelector('#account [data-send=logout]').addEventListener('click', function () { send('logout').then(function () { signedOut('You are logged out.'); }); });
   // email features appear only when the server can send mail
