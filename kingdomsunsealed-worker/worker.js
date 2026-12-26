@@ -70,7 +70,8 @@ async function form(request, limiter, max, then) {
   const origin = request.headers.get('origin'), from = request.headers.get('sec-fetch-site');
   if ((origin && origin !== new URL(request.url).origin) || (from && from !== 'same-origin')) return fail(403, 'That could not be sent.');
   if (!(request.headers.get('content-type') || '').toLowerCase().startsWith('application/json')) return fail(415, 'That could not be sent.');
-  if (limiter && !(await limiter.limit({ key: request.headers.get('cf-connecting-ip') || 'unknown' })).success) return fail(429, 'Too many tries. Please wait a minute and try again.');
+  if (!limiter) return fail(503, 'This form is temporarily unavailable.'); // never take a form without its rate limit
+  if (!(await limiter.limit({ key: request.headers.get('cf-connecting-ip') || 'unknown' })).success) return fail(429, 'Too many tries. Please wait a minute and try again.');
   const body = await read(request, max);
   return body === null ? fail(413, 'That is too long.') : then(body);
 }
