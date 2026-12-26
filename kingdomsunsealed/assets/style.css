@@ -6,7 +6,7 @@
 
 :root{--n0:#0b1020;--n1:#0f1429;--n2:#1a2142;--n3:#2b3560;--g1:#fff2b0;--g2:#ffd873;--g3:#e2a62a;--g4:#8a5a0a;--e1:#ffb02e;--e2:#ff8a1a;--e3:#ff4a12;--st:#dfe6f5;--st2:#9fb0d4;--w:1080px}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:7.5rem}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 body{margin:0;background:var(--n0);color:var(--st);font:17px/1.65 Mulish,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;
 background-image:radial-gradient(ellipse 80% 50% at 50% -10%,#2b3560 0,transparent 70%),radial-gradient(ellipse 60% 40% at 50% 110%,rgba(255,74,18,.14),transparent 70%);background-repeat:no-repeat}
