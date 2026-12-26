@@ -28,7 +28,7 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
 nav a{display:flex;align-items:center;min-height:44px;padding:0 10px;color:var(--st);text-decoration:none;font-weight:700;font-size:.9rem;border-radius:8px}
 nav a:hover,nav a[aria-current]{color:var(--g1);background:var(--n2)}
-@media(max-width:639px){header.site .wrap{justify-content:flex-start}nav{width:100%}nav ul{justify-content:space-between}nav a{padding:0 8px}}
+@media(max-width:639px){header.site .wrap{justify-content:flex-start}nav{width:100%}nav ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}nav a{justify-content:center;padding:0 8px}}
 /* type */
 h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1.12;margin:0 0 .5em;overflow-wrap:anywhere}
 h1{font-size:clamp(2rem,8vw,3.75rem)}h2{font-size:clamp(1.5rem,5.5vw,2.5rem)}h3{font-size:1.25rem}
@@ -51,7 +51,7 @@ h1{font-size:clamp(2rem,8vw,3.75rem)}h2{font-size:clamp(1.5rem,5.5vw,2.5rem)}h3{
 .hero .status{margin:16px 0 0;color:var(--st2);font-size:.95rem}
 .art{margin:0;border:2px solid var(--g4);border-radius:18px;overflow:hidden;box-shadow:0 14px 44px rgba(255,138,26,.28),0 0 0 4px #05070f;background:var(--n1)}
 .art img{display:block;width:100%;height:auto;aspect-ratio:1200/630}
-@media(min-width:860px){.hero .wrap{grid-template-columns:1fr 1.05fr;gap:48px}}
+@media(min-width:860px){.hero .wrap{grid-template-columns:1.1fr 1fr;gap:40px}}
 .embers{position:absolute;inset:0;pointer-events:none}
 .embers i{position:absolute;bottom:-10px;width:5px;height:5px;border-radius:50%;background:var(--e1);box-shadow:0 0 10px 3px rgba(255,138,26,.7);opacity:0;animation:rise 7s linear infinite}
 @keyframes rise{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:.9}100%{transform:translateY(-520px) translateX(30px);opacity:0}}
@@ -132,4 +132,15 @@ All three still carry the Part 7 caveats. I have not seen them in a real browser
 dialog#account{width:min(30rem,94vw);max-height:92vh;overflow:auto;padding:1rem;border:1px solid #d9a93f;border-radius:14px;background:#0b1020;color:inherit}dialog#account::backdrop{background:rgba(3,5,12,.75)}
 .acct-x{float:right;min-width:44px;min-height:44px;font-size:1.5rem;background:transparent;border:0;color:#f2d58a;cursor:pointer}
 
-.btn.discord{background:#5865F2;border-color:#5865F2;color:#fff;font-size:1.25rem;padding:.9rem 2.2rem}
+.btn.discord{background:#5865F2;border-color:#5865F2;color:#fff}
+/* home hero: one lined-up button block. Phone: one column. Wider: Play across the top, the two others side by side. */
+.get{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:24px 0 0;max-width:36rem}
+.get .btn{width:100%;padding-inline:8px;text-wrap:balance}
+.get .btn:not(.get-play){font-size:.95rem}
+.get-play{min-height:60px;font-size:1.2rem}
+.get-note{margin:0;color:var(--st2);font-size:.9rem;line-height:1.5}
+.community{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:36rem;margin:22px 0 0;padding-top:20px;border-top:1px solid var(--n3)}
+.community .btn{width:100%;flex:none}.community p{margin:0;font-size:.95rem;line-height:1.5}
+@media(min-width:560px){.get{grid-template-columns:repeat(2,minmax(0,1fr))}.get-play,.get-note{grid-column:1/-1}.community{flex-direction:row;gap:18px}.community .btn{width:auto}}
+/* stacked hero (below 860 px): everything on one centre line */
+@media(max-width:859px){.hero .wrap{text-align:center}.hero .lead,.get,.community{margin-inline:auto}}
