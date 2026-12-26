@@ -131,3 +131,5 @@ All three still carry the Part 7 caveats. I have not seen them in a real browser
 .acct-tabs{display:flex;gap:.5rem}.acct-tabs button{flex:1}
 dialog#account{width:min(30rem,94vw);max-height:92vh;overflow:auto;padding:1rem;border:1px solid #d9a93f;border-radius:14px;background:#0b1020;color:inherit}dialog#account::backdrop{background:rgba(3,5,12,.75)}
 .acct-x{float:right;min-width:44px;min-height:44px;font-size:1.5rem;background:transparent;border:0;color:#f2d58a;cursor:pointer}
+
+.btn.discord{background:#5865F2;border-color:#5865F2;color:#fff;font-size:1.25rem;padding:.9rem 2.2rem}
