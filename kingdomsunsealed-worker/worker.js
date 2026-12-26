@@ -43,7 +43,21 @@ async function route(request, env) {
   if (url.pathname === '/api/beta') return form(request, env.BETA_LIMIT, 2000, (body) => beta(body, env));
   // the support page's form goes to the game's public contact route, as on the old site
   if (url.pathname === '/v1/contact' && env.GAME) return form(request, env.CONTACT_LIMIT, 8000, (body) => env.GAME.fetch(new Request('https://game.internal/v1/contact', { method: 'POST', headers: request.headers, body })));
+  if (url.pathname.startsWith('/api/account/') && env.GAME) return account(request, env, url.pathname.slice(13));
   return page(request, url);
+}
+
+// The website's account forms. Passed to the game server over the private binding, marked as the website,
+// so signing in here never signs the game out and the session only opens the account pages.
+const ACCOUNT = { create: '/auth/web/create', login: '/auth/web/login', twofa: '/auth/twofa/verify', password: '/auth/web/password', email: '/auth/web/email', verify: '/auth/web/email/verify',
+  resend: '/auth/web/email/resend', forgot: '/auth/web/forgot', features: '/health', newpass: '/auth/web/new-password', logout: '/auth/signout', status: '/auth/web' };
+function account(request, env, action) {
+  if (!Object.hasOwn(ACCOUNT, action)) return fail(404, 'Not found.');
+  return form(request, env.ACCOUNT_LIMIT, 4000, (body) => {
+    const headers = new Headers({ 'content-type': 'application/json', 'x-platform': 'site' });
+    for (const h of ['authorization', 'x-device-id', 'origin', 'cf-connecting-ip']) if (request.headers.get(h)) headers.set(h, request.headers.get(h));
+    return env.GAME.fetch(new Request('https://game.internal' + ACCOUNT[action], action === 'status' || action === 'features' ? { headers } : { method: 'POST', headers, body }));
+  });
 }
 
 // Every answer leaves with these. The nonce lets Cloudflare's own bot check run under the script rule.

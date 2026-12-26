@@ -119,3 +119,14 @@ footer.site p{margin:0;max-width:60ch}
 
 All three still carry the Part 7 caveats. I have not seen them in a real browser, and the Part 7 package includes layout.spec.js for that. The .gold titles, the 860 px two-column hero and the sticky header are untested. play.html must stay a separate page and must not be renamed play/index.html, because worker.js sends /play/… to the game build.
 .shots{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}.shots img{width:min(100%,260px);height:auto;border:2px solid #2c3566;border-radius:18px}
+
+.acct{max-width:26rem;margin:1rem auto;display:flex;flex-direction:column;gap:1rem}
+.acct form{display:flex;flex-direction:column;gap:.75rem}
+.acct[hidden],.acct [hidden]{display:none}
+.acct label{display:flex;flex-direction:column;gap:.25rem}
+.acct label.tick{flex-direction:row;gap:.5rem;align-items:flex-start}
+.acct input:not([type=checkbox]){width:100%;box-sizing:border-box;min-height:44px;padding:.5rem .75rem;font:inherit;border-radius:8px;border:1px solid #6b6f86;background:#141a30;color:#fff}
+.acct button{min-height:44px;font:inherit;font-weight:700;cursor:pointer;border-radius:8px;border:1px solid #d9a93f;background:#d9a93f;color:#14100a;padding:.5rem 1rem}
+.acct button.link,.acct-tabs button[aria-pressed=false]{background:transparent;color:#f2d58a}
+.acct-tabs{display:flex;gap:.5rem}.acct-tabs button{flex:1}
+#account{scroll-margin-top:5rem}
