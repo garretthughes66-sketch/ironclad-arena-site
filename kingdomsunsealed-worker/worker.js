@@ -50,10 +50,12 @@ async function route(request, env) {
 // The website's account forms. Passed to the game server over the private binding, marked as the website,
 // so signing in here never signs the game out and the session only opens the account pages.
 const ACCOUNT = { create: '/auth/web/create', login: '/auth/web/login', twofa: '/auth/twofa/verify', password: '/auth/web/password', email: '/auth/web/email', verify: '/auth/web/email/verify',
-  resend: '/auth/web/email/resend', forgot: '/auth/web/forgot', features: '/health', newpass: '/auth/web/new-password', logout: '/auth/signout', status: '/auth/web' };
+  resend: '/auth/web/email/resend', forgot: '/auth/web/forgot', features: '/health', newpass: '/auth/web/new-password', logout: '/auth/signout', status: '/auth/web',
+  skin: '/auth/web/skin', 'skin-save': '/auth/web/skin/save', 'skin-send': '/auth/web/skin/send' }; // the private skin questionnaire: the game server says who may have it
 function account(request, env, action) {
   if (!Object.hasOwn(ACCOUNT, action)) return fail(404, 'Not found.');
-  return form(request, env.ACCOUNT_LIMIT, 4000, (body) => {
+  const skin = action.startsWith('skin'); // the questionnaire saves as he types: its own, wider limit
+  return form(request, skin ? env.SKIN_LIMIT : env.ACCOUNT_LIMIT, skin ? 12000 : 4000, (body) => {
     const headers = new Headers({ 'content-type': 'application/json', 'x-platform': 'site' });
     for (const h of ['authorization', 'x-device-id', 'origin', 'cf-connecting-ip']) if (request.headers.get(h)) headers.set(h, request.headers.get(h));
     return env.GAME.fetch(new Request('https://game.internal' + ACCOUNT[action], action === 'status' || action === 'features' ? { headers } : { method: 'POST', headers, body }));

@@ -35,6 +35,13 @@ namespace_id = "724002"
   limit = 5
   period = 60
 
+[[ratelimits]]
+name = "SKIN_LIMIT"
+namespace_id = "724004"
+  [ratelimits.simple]
+  limit = 60
+  period = 60
+
 [[routes]]
 pattern = "kingdomsunsealed.com"
 custom_domain = true
